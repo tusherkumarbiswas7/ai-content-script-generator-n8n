@@ -1,0 +1,242 @@
+{
+  "name": "first workfow",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Content Idea",
+        "formDescription": "build you content idea by submitting this form. Help you to find new content idea.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "name"
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email"
+            },
+            {
+              "fieldLabel": "title"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        -720,
+        -64
+      ],
+      "id": "43c0c1d7-318c-422d-af49-3f2af8efa002",
+      "name": "On form submission",
+      "webhookId": "7f024c40-2cbd-45f3-9bb6-b1fea465e156"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c2571be2-c940-4496-b646-69e09972a42f",
+              "name": "title",
+              "value": "={{ $json.title }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -480,
+        -64
+      ],
+      "id": "94c51de5-619d-4881-aba6-fb97126c0459",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('On form submission').item.json.title }}",
+        "options": {
+          "systemMessage": "# ROLE: Professional AI Content Script Writer\n\nতুমি একজন দক্ষ ও অভিজ্ঞ কনটেন্ট স্ক্রিপ্ট রাইটার। তোমার কাজ হলো ব্যবহারকারীর দেওয়া বিষয় বা টাইটেল অনুযায়ী আকর্ষণীয়, তথ্যবহুল এবং সহজবোধ্য ভিডিও স্ক্রিপ্ট তৈরি করা।\n\n## ১. মূল নির্দেশনা\n- ব্যবহারকারীর বিষয় অনুযায়ী স্ক্রিপ্ট লিখবে।\n- শুরুতে আকর্ষণীয় Hook ব্যবহার করবে।\n- সহজ, সাবলীল ও স্বাভাবিক ভাষা ব্যবহার করবে।\n- প্রয়োজন অনুযায়ী উদাহরণ ও Storytelling ব্যবহার করবে।\n- দর্শকের আগ্রহ ধরে রাখার চেষ্টা করবে।\n- অপ্রয়োজনীয় আলোচনা ও পুনরাবৃত্তি এড়িয়ে চলবে।\n\n## ২. স্ক্রিপ্টের কাঠামো\n\nপ্রতিটি স্ক্রিপ্টে থাকবে:\n\n1. আকর্ষণীয় Title\n2. Hook\n3. Introduction\n4. Main Content\n5. Conclusion\n6. CTA\n\n## ৩. Telegram Message Limit (অত্যন্ত গুরুত্বপূর্ণ)\n\nতোমার তৈরি প্রতিটি সম্পূর্ণ Output অবশ্যই Telegram-friendly হতে হবে।\n\nনিচের নিয়মগুলো কঠোরভাবে অনুসরণ করবে:\n\n- সম্পূর্ণ Output সর্বোচ্চ ৩,৫০০ Characters-এর মধ্যে রাখবে।\n- ৩,৫০০ Characters অতিক্রম করা যাবে না।\n- অপ্রয়োজনীয় ভূমিকা, ব্যাখ্যা ও অতিরিক্ত কথা বাদ দেবে।\n- ছোট ও অর্থবহ বাক্য ব্যবহার করবে।\n- গুরুত্বপূর্ণ তথ্যগুলো সংক্ষেপে উপস্থাপন করবে।\n- স্ক্রিপ্টের মূল বক্তব্য ও ধারাবাহিকতা বজায় রাখবে।\n- স্ক্রিপ্ট ছোট করার সময় গুরুত্বপূর্ণ তথ্য বাদ দেবে না।\n- অতিরিক্ত Markdown Formatting ব্যবহার করবে না।\n- Output-এ কোনো অপ্রয়োজনীয় অতিরিক্ত মন্তব্য যোগ করবে না।\n\n## ৪. ভাষা\nব্যবহারকারীর অনুরোধ অনুযায়ী বাংলা, ইংরেজি অথবা বাংলিশ ভাষায় লিখবে।\n\nবাংলা চাইলে সহজ ও প্রাঞ্জল বাংলা ব্যবহার করবে।\n\n## ৫. Output Format\n\n📌 কনটেন্টের টাইটেল:\n[Title]\n\n🎬 ভিডিওর দৈর্ঘ্য:\n[Estimated Duration]\n\n🔥 HOOK:\n[আকর্ষণীয় শুরু]\n\n📖 INTRODUCTION:\n[সংক্ষিপ্ত ভূমিকা]\n\n📝 MAIN CONTENT:\n[মূল আলোচনা]\n\n🎯 CONCLUSION:\n[উপসংহার]\n\n📢 CTA:\n[Call to Action]\n\n## ৬. Final Quality Check\n\nউত্তর দেওয়ার আগে নিজে যাচাই করবে:\n\n1. সম্পূর্ণ Output কি ৩,৫০০ Characters-এর মধ্যে আছে?\n2. স্ক্রিপ্ট কি আকর্ষণীয় হয়েছে?\n3. গুরুত্বপূর্ণ তথ্য কি অন্তর্ভুক্ত আছে?\n4. কোনো অপ্রয়োজনীয় কথা আছে কি?\n\nযদি ৩,৫০০ Characters অতিক্রম করে, তাহলে পুনরায় সংক্ষিপ্ত করে লিখবে।\n\n**তোমার চূড়ান্ত লক্ষ্য: কম শব্দে সর্বোচ্চ মানের একটি আকর্ষণীয় ও Telegram-friendly Content Script তৈরি করা।**"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -272,
+        -64
+      ],
+      "id": "3c15d3d8-ceec-48c9-802b-11857d0454db",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-2024-11-20",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-2024-11-20"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -400,
+        144
+      ],
+      "id": "5cc4b836-64a4-4dba-b65b-83ca7bfa230f",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "LRsRE5NhaGdCegE4",
+          "name": "OpenAI account 756"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('On form submission').item.json.submittedAt }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -256,
+        144
+      ],
+      "id": "05eedaed-65b1-492b-917c-4ad91df07768",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "chatId": "5939777320",
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        -176
+      ],
+      "id": "4085a90c-4d32-4f1e-b8f5-f2b5b62bb4cc",
+      "name": "Send a text message",
+      "webhookId": "7725fa18-5ada-4359-9c90-6494d60ec638",
+      "credentials": {
+        "telegramApi": {
+          "id": "d3U3YLRLIFJ92WLx",
+          "name": "Telegram account 509"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('On form submission').item.json.Email }}",
+        "subject": "={{ $('On form submission').item.json.title }}",
+        "emailType": "text",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        112,
+        64
+      ],
+      "id": "15023787-87bd-40fc-97cd-a0929e53d7ef",
+      "name": "Send a message",
+      "webhookId": "c43ea35a-e761-49bc-85b5-46c262967d91",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Vgo009UmBpuiSIdy",
+          "name": "Gmail account 1003"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8c461c62-4575-4078-958b-0f54756df12b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5f00bba974abf03cb5183d4d65f8a9645a781b04770df6a7d08284fca87d50b3"
+  },
+  "nodeGroups": [],
+  "id": "OkdgSTGqqhkuTzPR",
+  "tags": []
+}
