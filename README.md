@@ -19,3 +19,4 @@ A beginner n8n automation workflow that takes a user's email and topic title via
 
 ## Note
 This is my first learning project in AI workflow automation built while exploring n8n and Python. Credentials/API keys are not included in the exported workflow JSON.
+![Workflow Preview](workflow-preview.png)
